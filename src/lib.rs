@@ -87,4 +87,57 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(BokehError::InvalidDataSource(_))));
     }
+
+    #[test]
+    fn test_get_plot_not_found() {
+        // Arrange
+        let mgr = BokehManager::new();
+        // Act / Assert
+        assert!(matches!(mgr.get_plot("nonexistent"), Err(BokehError::PlotNotFound(_))));
+    }
+
+    #[test]
+    fn test_plot_default_dimensions() {
+        // Arrange / Act
+        let p = BokehPlot::new("p5", "Default", "data.csv").unwrap();
+        // Assert
+        assert_eq!(p.width, 800);
+        assert_eq!(p.height, 400);
+    }
+
+    #[test]
+    fn test_glyph_type_values() {
+        // Arrange / Assert
+        assert_eq!(GlyphType::Line, GlyphType::Line);
+        assert_eq!(GlyphType::Circle, GlyphType::Circle);
+        assert_eq!(GlyphType::Bar, GlyphType::Bar);
+        assert_eq!(GlyphType::Patch, GlyphType::Patch);
+        assert_eq!(GlyphType::Quad, GlyphType::Quad);
+    }
+
+    #[test]
+    fn test_multiple_glyphs() {
+        // Arrange
+        let mut p = BokehPlot::new("p6", "Multi", "data.csv").unwrap();
+        // Act
+        p.add_glyph(BokehGlyph::new("g1", GlyphType::Line, "red")).unwrap();
+        p.add_glyph(BokehGlyph::new("g2", GlyphType::Circle, "blue")).unwrap();
+        p.add_glyph(BokehGlyph::new("g3", GlyphType::Bar, "green")).unwrap();
+        // Assert
+        assert_eq!(p.glyphs.len(), 3);
+    }
+
+    #[test]
+    fn test_manager_multiple_plots() {
+        // Arrange
+        let mut mgr = BokehManager::new();
+        let p1 = BokehPlot::new("p1", "Plot 1", "d1.csv").unwrap();
+        let p2 = BokehPlot::new("p2", "Plot 2", "d2.csv").unwrap();
+        // Act
+        mgr.add_plot(p1);
+        mgr.add_plot(p2);
+        // Assert
+        assert!(mgr.get_plot("p1").is_ok());
+        assert!(mgr.get_plot("p2").is_ok());
+    }
 }
