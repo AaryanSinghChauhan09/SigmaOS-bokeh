@@ -1,6 +1,6 @@
 ---
 name: sigmaos-bokeh-maintenance
-description: Maintain SigmaOS-bokeh (system): Bokeh interactive visualization management for SigmaOS
+description: "Maintain SigmaOS-bokeh (system): Bokeh interactive visualization management for SigmaOS"
 ---
 
 # SigmaOS-bokeh Maintenance & Parity Skill
