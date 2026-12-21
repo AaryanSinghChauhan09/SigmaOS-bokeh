@@ -3,3 +3,6 @@ name = "SigmaOS-bokeh"
 version = "0.1.0"
 category = "eda"
 description = "Bokeh interactive visualization management for SigmaOS"
+
+[maturity]
+status = "implemented"
