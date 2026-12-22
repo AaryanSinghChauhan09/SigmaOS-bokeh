@@ -6,7 +6,7 @@ Bokeh interactive visualization management for SigmaOS
 
 SigmaOS-bokeh is a SigmaOS component. **Category:** eda
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-bokeh`
 
 **Depends on:** (none)
 

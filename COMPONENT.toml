@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "eda"
 description = "Bokeh interactive visualization management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-bokeh"]
+depends_on = []
+
 [maturity]
 status = "implemented"
